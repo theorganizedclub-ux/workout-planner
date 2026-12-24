@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="dark light">
 <title>Workout Planner</title>
 <meta name="description" content="A workout planner and gym tracker that tells you what to lift next.">
-<link rel="icon" href="./icons/icon-192.png?v=4afbaad">
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=4afbaad">
+<link rel="icon" href="./icons/icon-192.png?v=a2a009b">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=a2a009b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Workout">
@@ -1356,6 +1356,8 @@ body.is-printing .printout{display:block;font-family:var(--font-sans);color:blac
 .printout h2{margin-top:1rem;}}
 #install-sheet h3{font-size:var(--t-body);font-weight:var(--w-semibold);}
 .install__steps{margin:0;padding-left:var(--sp-7);}
+.demobar__langs{width:fit-content;margin-bottom:var(--sp-3);}
+.demobar__langs .railtoggle__btn{padding:0 var(--sp-5);}
 [data-palette="ocean"][data-theme="light"]{--mon-1:oklch(0.800 0.085 262);--mon-2:oklch(0.815 0.063 253);--mon-3:oklch(0.829 0.078 245);--mon-4:oklch(0.844 0.058 236);--mon-5:oklch(0.858 0.070 228);--mon-6:oklch(0.873 0.052 219);--mon-7:oklch(0.887 0.063 211);--mon-8:oklch(0.902 0.046 202);--mon-9:oklch(0.916 0.056 194);--mon-10:oklch(0.931 0.041 185);--mon-11:oklch(0.945 0.049 177);--mon-12:oklch(0.960 0.035 168);--tick:oklch(0.6 0.110 220);--ground:oklch(0.982 0.0067 235);--line:oklch(0.88 0.020 235);}
 [data-palette="ocean"][data-theme="dark"]{--mon-1:oklch(0.700 0.085 262);--mon-2:oklch(0.715 0.065 253);--mon-3:oklch(0.729 0.080 245);--mon-4:oklch(0.744 0.061 236);--mon-5:oklch(0.758 0.076 228);--mon-6:oklch(0.773 0.057 219);--mon-7:oklch(0.787 0.071 211);--mon-8:oklch(0.802 0.054 202);--mon-9:oklch(0.816 0.067 194);--mon-10:oklch(0.831 0.050 185);--mon-11:oklch(0.845 0.062 177);--mon-12:oklch(0.860 0.047 168);--tick:oklch(0.76 0.110 220);--moodlow:var(--mon-2);--moodmid:var(--mon-6);--moodhigh:var(--mon-11);--moodline:var(--mon-4);--ground:oklch(0.19 0.02 235);--raised:oklch(0.235 0.02 235);--field:oklch(0.215 0.02 235);--line:oklch(0.31 0.02 235);--accent:oklch(0.78 0.090 262);--focus:oklch(0.86 0.081 262);}
 @media (prefers-color-scheme:light){[data-palette="ocean"][data-theme="auto"]{--mon-1:oklch(0.800 0.085 262);--mon-2:oklch(0.815 0.063 253);--mon-3:oklch(0.829 0.078 245);--mon-4:oklch(0.844 0.058 236);--mon-5:oklch(0.858 0.070 228);--mon-6:oklch(0.873 0.052 219);--mon-7:oklch(0.887 0.063 211);--mon-8:oklch(0.902 0.046 202);--mon-9:oklch(0.916 0.056 194);--mon-10:oklch(0.931 0.041 185);--mon-11:oklch(0.945 0.049 177);--mon-12:oklch(0.960 0.035 168);--tick:oklch(0.6 0.110 220);--ground:oklch(0.982 0.0067 235);--line:oklch(0.88 0.020 235);}}
@@ -9619,7 +9621,12 @@ const limit = ctx.config.demoLimit || 40;
 const used = ctx.state.meta.demoAdds || 0;
 const full = used >= limit;
 const url = ctx.config.buyUrl;
+const lang = ctx.state.settings.lang;
 return el('div', { class: `card card--note demobar${full ? ' demobar--full' : ''}`, id: 'demo-bar', role: 'note' }, [
+el('div', { class: 'railtoggle demobar__langs', role: 'group', 'aria-label': t('look.language') }, LANGS.map((v) => el('button', {
+class: `railtoggle__btn${v === lang ? ' is-on' : ''}`, type: 'button', id: `demo-lang-${v}`, lang: v, 'aria-pressed': String(v === lang), text: LANG_NAMES[v],
+onClick: () => { if (v !== ctx.state.settings.lang) ctx.commit((st) => { relabelExample(st, st.settings.lang, v); st.settings.lang = v; }, LANG_NAMES[v]); },
+}))),
 el('p', { text: full ? t('demo.full', { n: limit }) : t('demo.lede', { n: Math.max(0, limit - used) }) }),
 url ? el('p', {}, [el('a', { href: url, target: '_blank', rel: 'noopener', id: 'demo-buy', text: t('demo.buy') })]) : el('p', { class: 'quiet small', text: t('demo.soon') }),
 ]);
@@ -16534,7 +16541,7 @@ if (navigator.storage && navigator.storage.persist) setTimeout(() => { navigator
 window.addEventListener('pagehide', () => { const a = document.activeElement; if (a && typingIn(a)) a.blur(); });
 }
 (function(){
-start({"target":"demo","channel":"release","buildId":"4afbaad","version":"1.0.0","supportEmail":"info@theorganizedclub.com","demoLimit":40,"buyUrl":"https://www.etsy.com/shop/TheOrganizedClub"});
+start({"target":"demo","channel":"release","buildId":"a2a009b","version":"1.0.0","supportEmail":"info@theorganizedclub.com","demoLimit":40,"buyUrl":"https://www.etsy.com/shop/TheOrganizedClub"});
 })();
 })();</script>
 </body>
