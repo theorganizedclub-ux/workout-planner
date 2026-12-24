@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="dark light">
 <title>Workout Planner</title>
 <meta name="description" content="A workout planner and gym tracker that tells you what to lift next.">
-<link rel="icon" href="./icons/icon-192.png?v=a2a009b">
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=a2a009b">
+<link rel="icon" href="./icons/icon-192.png?v=f032fd6">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=f032fd6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Workout">
@@ -5871,7 +5871,7 @@ const FR = {
 'secpick.lede': "Gardez seulement ce que vous utilisez. Une section désactivée quitte le menu, et ses données restent en sécurité : réactivez-la quand vous voulez.",
 'secpick.saved': "Sections mises à jour",
 'onb.sectionsTitle': "Qu’allez-vous utiliser ?",
-'onb.sectionsLede': "Désactivez ce dont vous n’avez pas besoin. Vous pourrez changer cela plus tard dans Paramètres, sous Sections.",
+'onb.sectionsLede': "Désactivez ce dont vous n’avez pas besoin. Vous pourrez changer cela plus tard dans Réglages, sous Sections.",
 'tabhelp.settings.sections': "Désactivez une section pour la retirer du menu, ou décochez un de ses onglets. Rien n’est supprimé.",
 'plan.view': "Affichage",
 'plan.view.week': "Semaine",
@@ -11507,7 +11507,7 @@ el('button', { class: 'btn btn--quiet', type: 'button', text: t('common.cancel')
 }
 function setupBox(ctx) {
 const st = ctx.state;
-if (st.settings.setupHidden) return null;
+if (st.settings.setupHidden || ctx.config.target === 'demo') return null;
 const steps = setupSteps(st);
 const done = steps.filter((s) => s.done).length;
 if (done === steps.length) return null;
@@ -11657,6 +11657,7 @@ el('span', { class: 'quiet small', text: t(`badge.${b.id}.how`) }),
 }
 function remindersBar(ctx, today) {
 const st = ctx.state;
+if (ctx.config.target === 'demo') return null;
 const dismissed = st.settings.remindSnoozed || {};
 const list = reminders(st, today).filter((r) => dismissed[r.id] !== today);
 if (!list.length) return null;
@@ -16541,7 +16542,7 @@ if (navigator.storage && navigator.storage.persist) setTimeout(() => { navigator
 window.addEventListener('pagehide', () => { const a = document.activeElement; if (a && typingIn(a)) a.blur(); });
 }
 (function(){
-start({"target":"demo","channel":"release","buildId":"a2a009b","version":"1.0.0","supportEmail":"info@theorganizedclub.com","demoLimit":40,"buyUrl":"https://www.etsy.com/shop/TheOrganizedClub"});
+start({"target":"demo","channel":"release","buildId":"f032fd6","version":"1.0.0","supportEmail":"info@theorganizedclub.com","demoLimit":40,"buyUrl":"https://www.etsy.com/shop/TheOrganizedClub"});
 })();
 })();</script>
 </body>
